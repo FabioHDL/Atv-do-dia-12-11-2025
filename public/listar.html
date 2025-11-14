@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pacientes</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h2>Pacientes</h2>
+<table border='1'>
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Nome</th>
+            <th>Procedimento</th>
+            <th>Plano</th>
+        </tr>
+    </thead>
+    <tbody id='tb'></tbody>
+</table>
+<script>
+    async function load() {
+        let d = await (await fetch('/pacientes')).json();
+        tb.innerHTML = d.map(p => `<tr><td>${p.id}</td><td>${p.nome}</td><td>${p.procedimento}</td><td>${p.plano}</td></tr>`).join('');
+    }
+    load();
+</script>
+</body>
+</html>

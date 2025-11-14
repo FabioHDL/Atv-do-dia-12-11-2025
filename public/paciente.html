@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>pacientes</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <h2>Cadastrar Paciente</h2>
+    <form method='POST' action='/paciente'>
+        <input name='nome' placeholder='Nome'><br>
+        <select name='procedimento' id='proc'></select><br>
+        <select name='plano' id='plano'></select><br>
+        <button>Cadastrar</button>
+    </form>
+    <a href='listar.html'>Listar Pacientes</a>
+    <script>
+        async function load() {
+            let p = await (await fetch('/procedimentos')).json();
+            let l = await (await fetch('/planos')).json();
+            proc.innerHTML = p.map(x => `<option value='${x.id}'>${x.nome}</option>`).join('');
+            plano.innerHTML = l.map(x => `<option value='${x.id}'>${x.nome}</option>`).join('');
+        }
+        load();
+    </script>
+
+</body>
+
+</html>
